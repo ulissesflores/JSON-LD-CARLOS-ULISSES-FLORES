@@ -7,15 +7,24 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 
 [English](../../CONTRIBUTING.md) · **Português (Brasil)** · [Español](CONTRIBUTING.es.md) · [Italiano](CONTRIBUTING.it.md) · [עברית](CONTRIBUTING.he.md)
 
-Obrigado por dar uma olhada. Este repositório é um espaço reservado para uma descrição em JSON-LD, multilíngue e desambiguada, do autor; por enquanto contém apenas um README.
+Obrigado por dar uma olhada. Este repositório guarda uma cópia datada dos dados estruturados (JSON-LD) que https://ulissesflores.com/ publica sobre o autor, e um script que confere a cópia.
 
-## Boas-vindas
+## A verificação
 
-Uma correção factual no README, ou uma sugestão para o JSON-LD (um identificador, um idioma, um vocabulário): abra uma issue pública que cite a fonte do fato.
+```bash
+python3 -I scripts/validate.py
+```
+
+Ela deve imprimir `OK`: o grafo é lido sem erro, o contexto é schema.org, há exatamente uma `Person` com o ORCID do autor, todo `@id` é único e o grafo é o que está registrado em `capture.json`. O lint é `ruff format --check . && ruff check .`.
 
 ## Regras
 
-1. **Sem dados privados em uma issue.** Sem caminhos pessoais, tokens ou endereços de e-mail privados.
+1. **`person.jsonld` é uma cópia do que o site publica.** Nunca o edite à mão; os três campos de contato que `capture.json` lista em `omitted` ficam de fora. Para mudar um fato, mude o site, capture de novo o primeiro bloco `application/ld+json` da página inicial, troque o arquivo e rode `python3 -I scripts/validate.py --record <utc-time>`.
+2. **Nenhum dado privado.** Só o que o site já mostra publicamente; nenhum caminho pessoal, token ou endereço de e-mail privado.
+
+## Boas-vindas
+
+Uma correção factual (cite a fonte do fato), um link que não funciona mais, um identificador ou idioma que falta, ou uma falha da verificação numa cópia sem alterações: abra uma issue pública.
 
 ## Segurança
 

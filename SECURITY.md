@@ -1,10 +1,11 @@
 # Security policy
 
-This repository holds structured identity data (JSON-LD) about the author. It runs no code and no service.
+This repository holds a dated copy of structured identity data (JSON-LD) about the author, taken from https://ulissesflores.com/, and a validator (`scripts/validate.py`, Python standard library only). It runs no service, holds no secrets and accepts no user data.
 
 ## What counts as a security issue here
 
 - Personal or secret data published by mistake (an address, a number, a credential).
+- `scripts/validate.py` or a workflow in `.github/workflows/` that executes untrusted input or has more permission than it needs.
 - A false statement in the data that could mislead about who the author is; for plain factual corrections, a public issue is enough.
 
 ## Reporting

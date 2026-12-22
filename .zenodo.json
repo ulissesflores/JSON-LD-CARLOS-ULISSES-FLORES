@@ -1,7 +1,7 @@
 {
   "title": "JSON-LD identity record of Carlos Ulisses Flores",
   "upload_type": "dataset",
-  "access_right": "closed",
+  "access_right": "open",
   "creators": [
     {
       "name": "Flores, Carlos Ulisses",
@@ -15,5 +15,8 @@
     "author disambiguation",
     "structured data"
   ],
-  "notes": "No DOI is minted without the owner's explicit authorisation."
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "description": "Dated copy of the JSON-LD graph that https://ulissesflores.com/ publishes about its author, with a capture record and a validator.",
+  "imprint_publisher": "Codex Hash Research Laboratory"
 }

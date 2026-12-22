@@ -2,7 +2,7 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "JSON-LD identity record of Carlos Ulisses Flores",
-  "description": "Multilingual JSON-LD description of the author, written to disambiguate the person and list publications and affiliations in a form search engines and scholarly indexes can read.",
+  "description": "Dated copy of the JSON-LD graph that https://ulissesflores.com/ publishes about its author, with a capture record and a validator.",
   "codeRepository": "https://github.com/ulissesflores/JSON-LD-CARLOS-ULISSES-FLORES",
   "author": [
     {
@@ -24,5 +24,7 @@
   ],
   "relatedLink": [
     "https://ulissesflores.com"
-  ]
+  ],
+  "license": "https://spdx.org/licenses/CC-BY-4.0",
+  "version": "0.1.0"
 }
