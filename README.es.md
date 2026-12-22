@@ -203,7 +203,7 @@ Metadatos legibles por máquina: [`CITATION.cff`](CITATION.cff) (GitHub muestra 
 
 ## Licencia
 
-Datos y texto: [CC BY 4.0](LICENSE). Código (`scripts/`, `assets/brand/make_brand.py`, `tests_readme/`): MIT, como dice el encabezado
+Datos y texto: [CC BY 4.0](LICENSE). Código (`scripts/`, `assets/brand/make_brand.py`, `tests_readme/`): [MIT](LICENSES/MIT.txt), como dice el encabezado
 de cada archivo. La marca del Codex Hash Research Laboratory (`assets/brand/lab-lockup-*.png`) no está cubierta por ninguna de las dos licencias;
 véase el [`NOTICE`](NOTICE).
 

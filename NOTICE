@@ -5,7 +5,7 @@ Data and text (person.jsonld, capture.json, the README files, docs/) are under t
 Creative Commons Attribution 4.0 International licence: see LICENSE.
 
 The code (scripts/validate.py, assets/brand/make_brand.py, tests_readme/) carries the
-SPDX identifier MIT in the header of each file.
+SPDX identifier MIT in the header of each file; the licence text is in LICENSES/MIT.txt.
 
 Marks
 -----

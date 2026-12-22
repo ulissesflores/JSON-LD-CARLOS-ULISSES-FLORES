@@ -233,7 +233,7 @@ docs/community/        מדריך לתרומה למאגר וקוד התנהגו�
 
 ## רישיון
 
-נתונים וטקסט: [CC BY 4.0](LICENSE). קוד (`scripts/`, `assets/brand/make_brand.py`, `tests_readme/`): MIT, כפי שכתוב בכותרת
+נתונים וטקסט: [CC BY 4.0](LICENSE). קוד (`scripts/`, `assets/brand/make_brand.py`, `tests_readme/`): [MIT](LICENSES/MIT.txt), כפי שכתוב בכותרת
 של כל קובץ. סימן ה-Codex Hash Research Laboratory (`assets/brand/lab-lockup-*.png`) אינו מכוסה באף אחד משני הרישיונות;
 ראו את [`NOTICE`](NOTICE).
 
