@@ -1,0 +1,19 @@
+{
+  "title": "JSON-LD identity record of Carlos Ulisses Flores",
+  "upload_type": "dataset",
+  "access_right": "closed",
+  "creators": [
+    {
+      "name": "Flores, Carlos Ulisses",
+      "orcid": "0000-0002-6034-7765",
+      "affiliation": "Codex Hash Research Laboratory"
+    }
+  ],
+  "keywords": [
+    "JSON-LD",
+    "Schema.org",
+    "author disambiguation",
+    "structured data"
+  ],
+  "notes": "No DOI is minted without the owner's explicit authorisation."
+}

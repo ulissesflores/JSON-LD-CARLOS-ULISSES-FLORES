@@ -1,0 +1,28 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "JSON-LD identity record of Carlos Ulisses Flores",
+  "description": "Multilingual JSON-LD description of the author, written to disambiguate the person and list publications and affiliations in a form search engines and scholarly indexes can read.",
+  "codeRepository": "https://github.com/ulissesflores/JSON-LD-CARLOS-ULISSES-FLORES",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-6034-7765",
+      "givenName": "Carlos Ulisses",
+      "familyName": "Flores",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Codex Hash Research Laboratory"
+      }
+    }
+  ],
+  "keywords": [
+    "JSON-LD",
+    "Schema.org",
+    "author disambiguation",
+    "structured data"
+  ],
+  "relatedLink": [
+    "https://ulissesflores.com"
+  ]
+}

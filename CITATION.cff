@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use or refer to this repository, please cite it using the metadata below."
+title: "JSON-LD identity record of Carlos Ulisses Flores"
+type: software
+authors:
+  - family-names: Flores
+    given-names: Carlos Ulisses
+    orcid: "https://orcid.org/0000-0002-6034-7765"
+    website: "https://ulissesflores.com"
+    affiliation: "Codex Hash Research Laboratory"
+    country: BR
+repository-code: "https://github.com/ulissesflores/JSON-LD-CARLOS-ULISSES-FLORES"
+url: "https://ulissesflores.com"
+abstract: >
+  Multilingual JSON-LD description of the author, written to disambiguate the person and list publications and affiliations in a form search engines and scholarly indexes can read.
+keywords:
+  - JSON-LD
+  - Schema.org
+  - author disambiguation
+  - structured data
