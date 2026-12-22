@@ -18,10 +18,11 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** El grafo que https://ulissesflores.com/ publicó el **2026-12-22 (08:35 UTC)** tiene **43 nodos**: una Person
-> con **20 propiedades de schema.org**, **15 enlaces `sameAs`** y **13 entradas `identifier`** (entre ellas ORCID y Lattes), además de las
-> organizaciones, credenciales, universidades, ocupaciones y sitios web a los que apunta la Person. Tres campos de contacto de una
-> organización quedaron fuera de la copia; el resto es el grafo tal como se publicó, y su SHA-256 está registrado en `capture.json`.
+> **Hallazgo.** El grafo que https://ulissesflores.com/ publicó el **2026-12-22 (08:35 UTC)** tiene **43 nodos** (las entradas de primer
+> nivel de `@graph`): una Person con **20 propiedades**, **15 enlaces `sameAs`** y **13 entradas `identifier`** (entre ellas ORCID y Lattes),
+> las organizaciones, credenciales, universidades y ocupaciones a las que apunta la Person y los nodos de sitio web del grafo.
+> Tres campos de contacto de una organización quedaron fuera de la copia; el resto es el grafo tal como lo publicó la página, y el
+> SHA-256 de la copia está registrado en `capture.json`.
 
 > [!WARNING]
 > **Una copia fechada, no la página, y no un certificado de veracidad.** El sitio es la fuente; esta copia es de la fecha de la captura y
@@ -30,25 +31,25 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="43 nodos del grafo: persona, organizaciones, credenciales, universidades, ocupaciones y sitios web; 20 propiedades schema.org del único nodo Person; 15 enlaces sameAs de la Person a perfiles en otros lugares; 3 campos de contacto de la organización dejados fuera de esta copia" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="43 nodos de primer nivel del grafo: persona, organizaciones, credenciales, universidades, ocupaciones y sitios web; 20 propiedades del único nodo Person; 15 enlaces sameAs de la Person a perfiles y páginas en otros lugares; 3 campos de contacto de la organización dejados fuera de esta copia" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 Este repositorio no acompaña a ningún artículo. Su fuente es la página de inicio de <https://ulissesflores.com/>, cuyo primer
-bloque `application/ld+json` trae un grafo schema.org: la persona, las organizaciones, las credenciales y los sitios web que la
-identifican.
+bloque `application/ld+json` trae un grafo schema.org: la persona, y las organizaciones, credenciales, ocupaciones y sitios web
+descritos en torno a ella.
 
 ## Qué aporta
 
-1. **Una copia que se puede citar y comparar.** `person.jsonld` es el grafo tal como se publicó, formateado para lectura, con la fecha de la captura y
+1. **Una copia que se puede citar y comparar.** `person.jsonld` es el grafo tal como se capturó, formateado para lectura, con la fecha de la captura y
    dos hashes en `capture.json`: uno del bloque tal como se publicó y otro de la copia.
 2. **Datos de desambiguación en un solo lugar.** Los identificadores (ORCID y Lattes entre 13), los 15 enlaces `sameAs` y las propiedades de
-   desambiguación del propio grafo, legibles por buscadores e índices académicos sin extraer la página.
+   desambiguación del propio grafo, disponibles para programas sin extraer la página.
 3. **Una comprobación que corre sin conexión.** `scripts/validate.py` comprueba la forma del grafo y su identidad con la captura, y
-   `tests_readme/` ata cada número de esta página al archivo del que se lee.
+   `tests_readme/` contrasta los números de esta página con el archivo del que se leen.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-es-dark.svg">
-  <img alt="Nodos del grafo por tipo de schema.org: WebSite 15, EducationalOccupationalCredential 9, CollegeOrUniversity 7, Organization 6, Occupation 3, Person 1, Otros 2" src="assets/brand/chart-es-light.svg" width="100%">
+  <img alt="Nodos de primer nivel del grafo por tipo de schema.org: WebSite 15, EducationalOccupationalCredential 9, CollegeOrUniversity 7, Organization 6, Occupation 3, Person 1, Otros 2" src="assets/brand/chart-es-light.svg" width="100%">
 </picture>
 
 ## Véalo funcionar
@@ -86,8 +87,9 @@ Salida esperada:
 ```text
 NOTE plain http address kept as published: http://lattes.cnpq.br/6905246706890561
 OK 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f
-..............
-Ran 16 tests in 0.02s
+................
+----------------------------------------------------------------------
+Ran 20 tests in 0.02s
 
 OK
 ```
@@ -97,15 +99,15 @@ publicó.
 
 ## Resultados
 
-**Qué contiene el grafo.** Los 43 nodos por tipo de schema.org
+**Qué contiene el grafo.** Los 43 nodos de primer nivel por tipo de schema.org
 ([`capture.json`](capture.json) y [`person.jsonld`](person.jsonld) son las únicas entradas):
 
 | Tipo | Nodos | Qué son |
 |---|---:|---|
-| `WebSite` | 15 | la página de inicio y los demás sitios web de la Person |
-| `EducationalOccupationalCredential` | 9 | títulos, cursos de extensión, unas prácticas y credenciales digitales |
+| `WebSite` | 15 | registros de sitio web: la página de inicio (listada dos veces) y los demás sitios citados en el grafo |
+| `EducationalOccupationalCredential` | 9 | títulos y programas (uno en curso), cursos de extensión, unas prácticas y credenciales digitales |
 | `CollegeOrUniversity` | 7 | las instituciones detrás de las credenciales |
-| `Organization` | 6 | organizaciones a las que la Person pertenece o para las que trabaja |
+| `Organization` | 6 | registros del tipo `Organization` |
 | `Occupation` | 3 | ocupaciones de la Person |
 | `Person` | 1 | la persona de la que trata el sitio |
 | Otros | 2 | una organización gubernamental y un servicio profesional |
@@ -114,8 +116,8 @@ publicó.
 
 | Propiedad | Entradas | Apunta a |
 |---|---:|---|
-| `sameAs` | 15 | perfiles y páginas en otros lugares |
-| `identifier` | 13 | identificadores tipados, entre ellos ORCID y Lattes |
+| `sameAs` | 15 | perfiles y páginas en otros lugares, entre ellos la página de inicio |
+| `identifier` | 13 | identificadores (entre ellos ORCID y Lattes) y puntuaciones |
 | `hasCredential` | 9 | nodos de credencial |
 | `alumniOf` | 7 | nodos de universidad |
 | `memberOf` | 6 | nodos de organización |
@@ -129,23 +131,23 @@ El grafo no declara ningún DOI ni lista de publicaciones: identifica a la perso
 
 | Afirmado (y probado) | No afirmado |
 |---|---|
-| El archivo se lee sin error, su contexto es schema.org, exactamente una `Person` lleva el ORCID 0000-0002-6034-7765 y ningún `@id` se repite | Que alguna afirmación del grafo sea verdadera: títulos, fechas, credenciales, afiliaciones |
+| El archivo se lee sin error, su contexto es schema.org, exactamente una `Person` lleva el ORCID 0000-0002-6034-7765 y ningún par de nodos de primer nivel comparte un `@id` | Que alguna afirmación del grafo sea verdadera: títulos, fechas, credenciales, afiliaciones |
 | `person.jsonld` es el grafo que `capture.json` registra, por el SHA-256 de la forma canónica | Que la copia sea igual a la página publicada hoy: el sitio es la fuente de la verdad |
 | Los 3 campos de contacto dejados fuera no están en la copia y están listados con el motivo | Que las direcciones del grafo respondan: el repositorio no las consulta |
-| Los números de esta página se leen del archivo con `assets/brand/make_brand.py` y los ata `tests_readme/` | Que un recuento mida importancia: es el recuento de lo que el archivo declara |
+| Los números principales, las dos tablas y los textos de las figuras se leen del archivo y los comprueba `tests_readme/` | Que todas las propiedades sean términos válidos de schema.org: el vocabulario no se valida |
 
 ## Integridad
 
-No hay sello del árbol ni sello de tiempo de terceros: el repositorio es pequeño, y la comprobación son los dos hashes de `capture.json`.
+No hay sello del árbol ni sello de tiempo de terceros: el repositorio es pequeño, y la comprobación sin conexión es el hash de la copia en `capture.json`.
 
 ```bash
 python3 -I scripts/validate.py       # recalcula el hash de person.jsonld y lo compara con capture.json
 python3 -I -m unittest discover -s tests_readme   # números, figuras, cinco README, estructura del grafo
 ```
 
-- `canonical_sha256` es el SHA-256 de `person.jsonld` en forma canónica (`json.dumps` con claves ordenadas, sin espacios, UTF-8).
-- `published_canonical_sha256` es el mismo hash del bloque tal como la página lo publicó, antes de retirar los tres campos.
-- Si el sitio cambia, la copia se sustituye por una nueva captura (`python3 scripts/validate.py --record <marca UTC>`), no se edita.
+- `canonical_sha256` es el SHA-256 de `person.jsonld` en forma canónica (`json.dumps` con claves ordenadas, separadores compactos y `ensure_ascii=False`, codificado en UTF-8); el validador lo recalcula. Es la convención de este repositorio, no una canonicalización estándar de grafos JSON-LD.
+- `published_canonical_sha256` es el mismo hash del bloque tal como la página lo publicó en la captura, antes de retirar los tres campos. Está registrado, no verificado sin conexión: el bloque original no está en el repositorio.
+- Si el sitio cambia, la copia se sustituye por una nueva captura: `person.jsonld` y `capture.json` se actualizan juntos, y `python3 scripts/validate.py --record <marca UTC>` reescribe la fecha de la captura y el hash de la copia (no los campos omitidos ni el hash de lo publicado).
 
 ## Estructura
 
@@ -183,7 +185,7 @@ Una corrección de hecho (con su fuente), un enlace que ya no funciona o un iden
 
 ## Cómo citar
 
-Hasta que se emita un DOI, cite el repositorio y el hash de la captura:
+Hasta que se emita un DOI, cite el repositorio, la versión y la captura (su fecha y su hash están en `capture.json`):
 
 ```bibtex
 @dataset{flores_jsonld_identity_record,
@@ -191,6 +193,7 @@ Hasta que se emita un DOI, cite el repositorio y el hash de la captura:
   title   = {JSON-LD identity record of Carlos Ulisses Flores},
   year    = {2026},
   version = {0.1.0},
+  note    = {Capture of 2026-12-22T08:35:17Z; canonical_sha256 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f},
   url     = {https://github.com/ulissesflores/JSON-LD-CARLOS-ULISSES-FLORES}
 }
 ```

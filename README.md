@@ -18,10 +18,11 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** The graph that https://ulissesflores.com/ published on **2026-12-22 (08:35 UTC)** has **43 nodes**: one Person
-> with **20 schema.org properties**, **15 `sameAs` links** and **13 `identifier` entries** (ORCID and Lattes among them), plus the
-> organisations, credentials, universities, occupations and websites that the Person points to. Three contact fields of an
-> organisation were left out of the copy; the rest is the graph as published, and its SHA-256 is recorded in `capture.json`.
+> **Finding.** The graph that https://ulissesflores.com/ published on **2026-12-22 (08:35 UTC)** has **43 nodes** (the top-level entries of
+> `@graph`): one Person with **20 properties**, **15 `sameAs` links** and **13 `identifier` entries** (ORCID and Lattes among them),
+> the organisations, credentials, universities and occupations that the Person points to, and the website nodes of the graph.
+> Three contact fields of an organisation were left out of the copy; the rest is the graph as the page published it, and the
+> SHA-256 of the copy is recorded in `capture.json`.
 
 > [!WARNING]
 > **A dated copy, not the page, and not a certificate of truth.** The site is the source; this copy dates from the capture and
@@ -30,25 +31,25 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="43 nodes in the graph: person, organisations, credentials, universities, occupations and websites; 20 schema.org properties on the single Person node; 15 sameAs links from the Person to profiles elsewhere; 3 contact fields of the organisation left out of this copy" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="43 top-level nodes in the graph: person, organisations, credentials, universities, occupations and websites; 20 properties on the single Person node; 15 sameAs links from the Person to profiles and pages elsewhere; 3 contact fields of the organisation left out of this copy" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 This repository accompanies no article. Its source is the home page of <https://ulissesflores.com/>, whose first
-`application/ld+json` block carries a schema.org graph: the person, the organisations, the credentials and the websites that
-identify them.
+`application/ld+json` block carries a schema.org graph: the person, and the organisations, credentials, occupations and websites
+described around the person.
 
 ## What this contributes
 
-1. **A copy that can be cited and compared.** `person.jsonld` is the graph as published, pretty-printed, with the capture date and
+1. **A copy that can be cited and compared.** `person.jsonld` is the graph as captured, pretty-printed, with the capture date and
    two hashes in `capture.json`: one of the block as published and one of the copy.
 2. **Disambiguation data in one place.** The identifiers (ORCID and Lattes among 13), the 15 `sameAs` links and the graph's own
-   disambiguation properties, readable by search engines and scholarly indexes without scraping the page.
+   disambiguation properties, available to programs without scraping the page.
 3. **A check that runs offline.** `scripts/validate.py` confirms the form of the graph and its identity with the capture, and
-   `tests_readme/` locks every number on this page to the file it is read from.
+   `tests_readme/` checks the numbers of this page against the file they are read from.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-en-dark.svg">
-  <img alt="The nodes of the graph by schema.org type: WebSite 15, EducationalOccupationalCredential 9, CollegeOrUniversity 7, Organization 6, Occupation 3, Person 1, Other 2" src="assets/brand/chart-en-light.svg" width="100%">
+  <img alt="The top-level nodes of the graph by schema.org type: WebSite 15, EducationalOccupationalCredential 9, CollegeOrUniversity 7, Organization 6, Occupation 3, Person 1, Other 2" src="assets/brand/chart-en-light.svg" width="100%">
 </picture>
 
 ## See it work
@@ -86,8 +87,9 @@ Expected output:
 ```text
 NOTE plain http address kept as published: http://lattes.cnpq.br/6905246706890561
 OK 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f
-..............
-Ran 16 tests in 0.02s
+................
+----------------------------------------------------------------------
+Ran 20 tests in 0.02s
 
 OK
 ```
@@ -97,15 +99,15 @@ published.
 
 ## Results
 
-**What the graph contains.** The 43 nodes by schema.org type
+**What the graph contains.** The 43 top-level nodes by schema.org type
 ([`capture.json`](capture.json) and [`person.jsonld`](person.jsonld) are the only inputs):
 
 | Type | Nodes | What they are |
 |---|---:|---|
-| `WebSite` | 15 | the home page and the other websites of the Person |
-| `EducationalOccupationalCredential` | 9 | degrees, extension courses, an internship and digital credentials |
+| `WebSite` | 15 | website records: the home page (listed twice) and the other websites named in the graph |
+| `EducationalOccupationalCredential` | 9 | degrees and programmes (one in progress), extension courses, an internship and digital credentials |
 | `CollegeOrUniversity` | 7 | the institutions behind the credentials |
-| `Organization` | 6 | organisations that the Person belongs to or works for |
+| `Organization` | 6 | records typed `Organization` |
 | `Occupation` | 3 | occupations of the Person |
 | `Person` | 1 | the person the site is about |
 | Other | 2 | a government organisation and a professional service |
@@ -114,8 +116,8 @@ published.
 
 | Property | Entries | Points to |
 |---|---:|---|
-| `sameAs` | 15 | profiles and pages elsewhere |
-| `identifier` | 13 | typed identifiers, ORCID and Lattes among them |
+| `sameAs` | 15 | profiles and pages elsewhere, the home page among them |
+| `identifier` | 13 | identifiers (ORCID and Lattes among them) and scores |
 | `hasCredential` | 9 | credential nodes |
 | `alumniOf` | 7 | university nodes |
 | `memberOf` | 6 | organisation nodes |
@@ -129,23 +131,23 @@ The graph declares no DOI and no list of publications: it identifies the person,
 
 | Claimed (and tested) | Not claimed |
 |---|---|
-| The file parses, its context is schema.org, exactly one `Person` carries the ORCID 0000-0002-6034-7765 and no `@id` repeats | That any statement in the graph is true: titles, dates, credentials, affiliations |
+| The file parses, its context is schema.org, exactly one `Person` carries the ORCID 0000-0002-6034-7765 and no two top-level nodes share an `@id` | That any statement in the graph is true: titles, dates, credentials, affiliations |
 | `person.jsonld` is the graph that `capture.json` records, by SHA-256 of the canonical form | That the copy equals the live page today: the site is the source of truth |
 | The 3 contact fields left out are absent from the copy and listed with the reason | That the addresses in the graph answer: the repository does not query them |
-| The numbers on this page are read from the file by `assets/brand/make_brand.py` and locked by `tests_readme/` | That a count is a measure of importance: it is a count of what the file declares |
+| The headline numbers, the two tables and the texts of the pictures are read from the file and checked by `tests_readme/` | That the properties are all valid schema.org terms: the vocabulary is not validated |
 
 ## Integrity
 
-There is no tree seal and no third-party timestamp: the repository is small, and the check is the two hashes in `capture.json`.
+There is no tree seal and no third-party timestamp: the repository is small, and the offline check is the hash of the copy in `capture.json`.
 
 ```bash
 python3 -I scripts/validate.py       # recomputes the hash of person.jsonld and compares it with capture.json
 python3 -I -m unittest discover -s tests_readme   # numbers, pictures, five READMEs, structure of the graph
 ```
 
-- `canonical_sha256` is the SHA-256 of `person.jsonld` in canonical form (`json.dumps` with sorted keys, no spaces, UTF-8).
-- `published_canonical_sha256` is the same hash of the block as the page published it, before the three fields were removed.
-- If the site changes, the copy is replaced by a new capture (`python3 scripts/validate.py --record <UTC timestamp>`), not edited.
+- `canonical_sha256` is the SHA-256 of `person.jsonld` in canonical form (`json.dumps` with sorted keys, compact separators and `ensure_ascii=False`, encoded as UTF-8); the validator recomputes it. It is the convention of this repository, not a standard canonicalisation of JSON-LD graphs.
+- `published_canonical_sha256` is the same hash of the block as the page published it at the capture, before the three fields were removed. It is recorded, not verified offline: the original block is not in the repository.
+- If the site changes, the copy is replaced by a new capture: `person.jsonld` and `capture.json` are updated together, and `python3 scripts/validate.py --record <UTC timestamp>` rewrites the capture date and the hash of the copy (not the omitted fields nor the published hash).
 
 ## Layout
 
@@ -183,7 +185,7 @@ A factual correction (with its source), a link that no longer works or a missing
 
 ## Citation
 
-Until a DOI is issued, cite the repository and the capture hash:
+Until a DOI is issued, cite the repository, the version and the capture (its date and hash are in `capture.json`):
 
 ```bibtex
 @dataset{flores_jsonld_identity_record,
@@ -191,6 +193,7 @@ Until a DOI is issued, cite the repository and the capture hash:
   title   = {JSON-LD identity record of Carlos Ulisses Flores},
   year    = {2026},
   version = {0.1.0},
+  note    = {Capture of 2026-12-22T08:35:17Z; canonical_sha256 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f},
   url     = {https://github.com/ulissesflores/JSON-LD-CARLOS-ULISSES-FLORES}
 }
 ```

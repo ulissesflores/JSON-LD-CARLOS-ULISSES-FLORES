@@ -8,8 +8,9 @@ Locks four things: (1) ``assets/brand/facts.json`` and every picture are what
 ``assets/brand/make_brand.py`` produces from ``person.jsonld`` and ``capture.json`` today;
 (2) each of the five README files prints the headline numbers, the capture date and the hash,
 formatted for its language; (3) the five files are structurally equal (same numbers, link targets,
-sections, tables and pictures), so a translation cannot drift from the English text;
-(4) the graph is well formed and the README files and pictures leave out personal identifiers.
+sections, tables and pictures), so a translation does not drift from the English text in numbers or
+structure (its meaning is checked by reading); (4) the graph is well formed, and the README files,
+pictures and recording scripts leave out the values of the personal identifiers.
 
 Inputs
 ------
@@ -34,6 +35,7 @@ Carlos Ulisses Flores, ORCID 0000-0002-6034-7765. https://github.com/ulissesflor
 
 from __future__ import annotations
 
+import html
 import importlib.util
 import json
 import re
@@ -124,6 +126,19 @@ def _perfil(texto: str) -> tuple[Counter, Counter, Counter]:
         }
     )
     return nums, alvos, estrutura
+
+
+def _alts(texto: str) -> dict[str, str]:
+    """The ``alt`` text of the banner, cards and chart pictures of a README, by kind."""
+    achados = re.findall(
+        r'<img alt="([^"]*)" src="assets/brand/(banner|cards|chart)-', texto
+    )
+    return {tipo: alt for alt, tipo in achados}
+
+
+def _numeros(texto: str) -> Counter:
+    """The numbers of a text, in one normal form."""
+    return Counter(_normaliza(t) for t in NUM.findall(texto.replace("\u200e", "")))
 
 
 def _refs(no) -> list[str]:
@@ -245,6 +260,10 @@ class TestGrafo(unittest.TestCase):
         self.assertGreater(len(refs), 0)
         self.assertEqual([r for r in refs if r not in ids], [])
 
+    def test_contexto_e_schema_org(self) -> None:
+        """The context of the graph is exactly the schema.org context."""
+        self.assertEqual(_json("person.jsonld")["@context"], "https://schema.org")
+
     def test_exatamente_uma_pessoa_com_o_orcid(self) -> None:
         """One ``Person`` carries the author's ORCID, as an identifier and as a ``sameAs`` link."""
         pessoas = [
@@ -261,6 +280,23 @@ class TestGrafo(unittest.TestCase):
         """The three omitted contact fields are listed in ``capture.json`` and absent from the copy."""
         self.assertEqual(len(_json("capture.json")["omitted"]), 3)
         self.assertEqual(set(CONTATO) & _chaves(_json("person.jsonld")), set())
+
+    def test_campos_omitidos_sao_os_tres_declarados(self) -> None:
+        """``capture.json`` lists exactly the three fields of the organisation named in the README."""
+        caminhos = sorted(o["path"] for o in _json("capture.json")["omitted"])
+        self.assertEqual(
+            caminhos,
+            sorted(
+                [
+                    "@graph[2].email",
+                    "@graph[2].address.streetAddress",
+                    "@graph[2].address.postalCode",
+                ]
+            ),
+        )
+        organizacao = _json("person.jsonld")["@graph"][2]
+        self.assertEqual(organizacao["@id"], "https://ulissesflores.com/#codexhash")
+        self.assertIn("address", organizacao)
 
     def test_o_grafo_nao_declara_doi(self) -> None:
         """The graph carries no DOI, so the README can say it lists no work."""
@@ -286,6 +322,46 @@ class TestReadmes(unittest.TestCase):
             esperado += [f["canonical_sha256"], ORCID]
             for s in esperado:
                 self.assertTrue(s in texto, f"{nome} lacks {s}")
+
+    def test_alt_das_figuras_tem_os_numeros_do_desenho(self) -> None:
+        """The ``alt`` of each picture carries the same numbers as the ``<title>`` of its SVG."""
+        for lang, nome in LANGS.items():
+            alts = _alts((RAIZ / nome).read_text(encoding="utf-8"))
+            self.assertEqual(sorted(alts), ["banner", "cards", "chart"], nome)
+            for tipo, alt in alts.items():
+                svg = (BRAND / f"{tipo}-{lang}-light.svg").read_text(encoding="utf-8")
+                titulo = html.unescape(
+                    re.search(r"<title>(.*?)</title>", svg, re.DOTALL).group(1)
+                )
+                self.assertEqual(
+                    _numeros(alt), _numeros(titulo), f"{nome}: alt of the {tipo}"
+                )
+
+    def test_alerta_de_achado_e_o_selo_de_data(self) -> None:
+        """The Finding callout and the date badge print the numbers of ``facts.json``."""
+        f = mb.measure()
+        cap = _json("capture.json")
+        for lang, nome in LANGS.items():
+            linhas = (RAIZ / nome).read_text(encoding="utf-8").split("\n")
+            ini = next(
+                i for i, ln in enumerate(linhas) if ln.startswith("> [!IMPORTANT]")
+            )
+            fim = next(
+                i for i in range(ini, len(linhas)) if not linhas[i].startswith(">")
+            )
+            numeros = _numeros(" ".join(linhas[ini:fim]))
+            esperado = Counter(
+                _normaliza(mb.fmt(f[k], lang, 0).replace("\u200e", ""))
+                for k in ("nodes", "person_properties", "same_as", "identifiers")
+            )
+            self.assertEqual(
+                dict(esperado - numeros), {}, f"{nome}: callout lacks a number"
+            )
+            self.assertTrue(
+                cap["captured_utc"][11:16] + " UTC" in " ".join(linhas[ini:fim]), nome
+            )
+            badge = f"captured-{f['captured_date'].replace('-', '--')}"
+            self.assertTrue(badge in "\n".join(linhas), f"{nome}: date badge")
 
     def test_tabelas_de_resultado_batem_com_os_fatos(self) -> None:
         """The two result tables print, per type and per property, the counts of ``facts.json``."""
@@ -346,7 +422,12 @@ class TestReadmes(unittest.TestCase):
                 )
 
     def test_identificadores_pessoais_ficam_fora_do_readme_e_da_arte(self) -> None:
-        """No README, picture, recording script or fact file holds a personal identifier or an e-mail."""
+        """No README, SVG, recording script or fact file holds a restricted identifier value, the birth year or an e-mail.
+
+        The ORCID and Lattes identifiers are public by design and are not in the restricted list. The
+        recordings (GIF) are not scanned: their frames were read by eye, and they show only the output
+        of the commands named in the ``.tape`` files.
+        """
         pessoa = _pessoa()
         valores = [
             i["value"] for i in pessoa["identifier"] if i["propertyID"] in PESSOAIS
