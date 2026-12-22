@@ -4,6 +4,8 @@
 
 ## Checks
 
+- [ ] `python3 -I -m unittest discover -s tests_readme`
+- [ ] New functionality has a test in `tests_readme/`, added in this pull request
 - [ ] `python3 -I scripts/validate.py`
 - [ ] `ruff format --check . && ruff check .`
 - [ ] I did not edit `person.jsonld` by hand: it is a capture of the site, replaced only by a new capture with `capture.json` updated

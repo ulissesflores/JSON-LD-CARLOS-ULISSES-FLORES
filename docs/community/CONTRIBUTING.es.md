@@ -19,7 +19,7 @@ Debe imprimir `OK`: el grafo se lee sin error, el contexto es schema.org, hay ex
 
 ## Reglas
 
-1. **`person.jsonld` es una copia de lo que publica el sitio.** Nunca lo edites a mano; los tres campos de contacto que `capture.json` enumera en `omitted` quedan fuera. Para cambiar un dato, cambia el sitio, vuelve a capturar el primer bloque `application/ld+json` de la página de inicio, sustituye el archivo y ejecuta `python3 -I scripts/validate.py --record <utc-time>`.
+1. **`person.jsonld` es una copia de lo que publica el sitio.** Nunca lo edites a mano; los tres campos de contacto que `capture.json` enumera en `omitted` quedan fuera. Para cambiar un dato, cambia el sitio, vuelve a capturar el primer bloque `application/ld+json` de la página de inicio, sustituye el archivo y ejecuta `python3 -I scripts/validate.py --record <utc-time>`. Una funcionalidad nueva (un script, una verificación, una tabla) llega con una prueba en `tests_readme/` (`python3 -I -m unittest discover -s tests_readme`), añadida en el mismo pull request; el CI ejecuta la suite en cada pull request.
 2. **Ningún dato privado.** Solo lo que el sitio ya muestra públicamente; ninguna ruta personal, token ni dirección de correo privada.
 
 ## Bienvenidas
