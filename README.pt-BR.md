@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
-  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: o grafo que ulissesflores.com publica sobre Carlos Ulisses Flores tem 43 nós, uma Person com 15 links sameAs; copiado em 2026-12-22 e conferido por script." src="assets/brand/banner-pt-BR-light.svg" width="100%">
+  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: o grafo que ulissesflores.com publica sobre Carlos Ulisses Flores tem 43 nós, uma Person com 15 links sameAs; copiado em 2026-12-22 e verificado por um script." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
 **Os dados estruturados que ulissesflores.com publica sobre Carlos Ulisses Flores, guardados em uma cópia datada que um script consegue conferir: 43 nós, uma Person, 15 links `sameAs`.**
@@ -25,8 +25,8 @@
 > cópia está registrado em `capture.json`.
 
 > [!WARNING]
-> **Uma cópia datada, não a página, e não um certificado de veracidade.** O site é a fonte; esta cópia é da data da captura e
-> pode diferir da página no ar hoje. O repositório confere a **forma** do grafo e a **identidade dele com a captura**. Não
+> **Uma cópia datada, não a página original nem um certificado de veracidade.** O site é a fonte; esta cópia reflete o conteúdo no momento da captura e
+> pode diferir da página no ar hoje. O repositório confere a **forma** do grafo e se o grafo é **idêntico ao que foi capturado**. Não
 > confere se cada afirmação é verdadeira nem se cada endereço ainda responde.
 
 <picture>
@@ -43,8 +43,8 @@ descritos em torno dela.
 1. **Uma cópia que se pode citar e comparar.** `person.jsonld` é o grafo como foi capturado, formatado para leitura, com a data da captura e
    dois hashes em `capture.json`: um do bloco como foi publicado e um da cópia.
 2. **Dados de desambiguação em um só lugar.** Os identificadores (ORCID e Lattes entre 13), os 15 links `sameAs` e as propriedades de
-   desambiguação do próprio grafo, disponíveis a programas sem raspar a página.
-3. **Uma conferência que roda offline.** `scripts/validate.py` confere a forma do grafo e a identidade dele com a captura, e
+   desambiguação do próprio grafo, disponíveis para programas sem extrair dados da página.
+3. **Uma verificação que roda offline.** `scripts/validate.py` confere a forma do grafo e se o grafo é idêntico ao que foi capturado, e
    `tests_readme/` confere os números desta página com o arquivo de onde eles são lidos.
 
 <picture>
@@ -87,14 +87,14 @@ Saída esperada:
 ```text
 NOTE plain http address kept as published: http://lattes.cnpq.br/6905246706890561
 OK 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f
-................
+....................
 ----------------------------------------------------------------------
 Ran 20 tests in 0.02s
 
 OK
 ```
 
-A linha `NOTE` não é falha: o próprio site publica esse endereço com `http` simples, e a cópia o mantém como foi
+A linha `NOTE` não é falha: o próprio site publica esse endereço com `http` sem criptografia, e a cópia o mantém como foi
 publicado.
 
 ## Resultados
@@ -105,7 +105,7 @@ publicado.
 | Tipo | Nós | O que são |
 |---|---:|---|
 | `WebSite` | 15 | registros de site: a página inicial (listada duas vezes) e os demais sites citados no grafo |
-| `EducationalOccupationalCredential` | 9 | cursos e programas acadêmicos (um em andamento), cursos de extensão, um estágio e credenciais digitais |
+| `EducationalOccupationalCredential` | 9 | graus acadêmicos e programas de estudo (um em andamento), cursos de extensão, um estágio e credenciais digitais |
 | `CollegeOrUniversity` | 7 | as instituições por trás das credenciais |
 | `Organization` | 6 | registros do tipo `Organization` |
 | `Occupation` | 3 | ocupações da Person |
@@ -123,7 +123,7 @@ publicado.
 | `memberOf` | 6 | nós de organização |
 | `affiliation` | 6 | nós de organização |
 | `hasOccupation` | 3 | nós de ocupação |
-| `knowsAbout` | 21 | assuntos, como texto simples |
+| `knowsAbout` | 21 | assuntos em texto simples |
 
 O grafo não declara DOI nem lista de publicações: ele identifica a pessoa, não cataloga obras.
 
@@ -131,14 +131,14 @@ O grafo não declara DOI nem lista de publicações: ele identifica a pessoa, n�
 
 | Afirmado (e testado) | Não afirmado |
 |---|---|
-| O arquivo é lido sem erro, o contexto é schema.org, exatamente uma `Person` carrega o ORCID 0000-0002-6034-7765 e nenhum par de nós de primeiro nível compartilha um `@id` | Que alguma afirmação do grafo seja verdadeira: títulos, datas, credenciais, afiliações |
+| O arquivo é analisado sem erro, o contexto é schema.org, exatamente uma `Person` contém o identificador ORCID 0000-0002-6034-7765 e nenhum par de nós de primeiro nível compartilha um `@id` | Que alguma afirmação do grafo seja verdadeira: títulos, datas, credenciais, afiliações |
 | `person.jsonld` é o grafo que `capture.json` registra, pelo SHA-256 da forma canônica | Que a cópia seja igual à página no ar hoje: o site é a fonte da verdade |
 | Os 3 campos de contato deixados fora não estão na cópia e estão listados com o motivo | Que os endereços do grafo respondam: o repositório não os consulta |
 | Os números principais, as duas tabelas e os textos das figuras são lidos do arquivo e conferidos por `tests_readme/` | Que todas as propriedades sejam termos válidos do schema.org: o vocabulário não é validado |
 
 ## Integridade
 
-Não há selo da árvore nem carimbo de tempo de terceiros: o repositório é pequeno, e a conferência offline é o hash da cópia em `capture.json`.
+Não há selo de integridade da árvore de arquivos nem carimbo de tempo de terceiros: o repositório é pequeno, e a verificação offline se baseia no hash da cópia registrado em `capture.json`.
 
 ```bash
 python3 -I scripts/validate.py       # recalcula o hash de person.jsonld e compara com capture.json
@@ -147,17 +147,17 @@ python3 -I -m unittest discover -s tests_readme   # números, figuras, cinco REA
 
 - `canonical_sha256` é o SHA-256 de `person.jsonld` na forma canônica (`json.dumps` com chaves ordenadas, separadores compactos e `ensure_ascii=False`, codificado em UTF-8); o validador o recalcula. É a convenção deste repositório, não uma canonicalização padrão de grafos JSON-LD.
 - `published_canonical_sha256` é o mesmo hash do bloco como a página o publicou na captura, antes de os três campos serem retirados. Ele é registrado, não verificado offline: o bloco original não está no repositório.
-- Se o site mudar, a cópia é substituída por uma nova captura: `person.jsonld` e `capture.json` são atualizados juntos, e `python3 scripts/validate.py --record <carimbo UTC>` reescreve a data da captura e o hash da cópia (não os campos omitidos nem o hash do publicado).
+- Se o site mudar, a cópia é substituída por uma nova captura: `person.jsonld` e `capture.json` são atualizados juntos, e `python3 scripts/validate.py --record <data e hora UTC>` reescreve a data da captura e o hash da cópia (não os campos omitidos nem o hash do bloco publicado).
 
 ## Estrutura
 
 ```text
 person.jsonld          o grafo, formatado, sem os 3 campos listados em capture.json
 capture.json           fonte, data da captura, campos omitidos e o motivo, os dois hashes
-scripts/validate.py    a conferência que roda no CI
-tests_readme/          trava os números desta página, as figuras, os cinco READMEs e o grafo
+scripts/validate.py    a verificação que roda no CI
+tests_readme/          verifica os números desta página, as figuras, os cinco READMEs e o grafo
 assets/brand/          banner, cartões de achado e gráfico desenhados por código a partir de person.jsonld; marca do laboratório
-assets/demo/           gravação de terminal da conferência
+assets/demo/           gravação da execução da verificação no terminal
 docs/adr/              decisões
 docs/community/        guia de contribuição e código de conduta em mais quatro idiomas
 .github/               CI, CodeQL, Scorecard, Dependabot, formulários de issue e de pull request
@@ -165,7 +165,7 @@ docs/community/        guia de contribuição e código de conduta em mais quatr
 
 ## Como contribuir
 
-Uma correção de fato (com a fonte), um link que deixou de funcionar ou um identificador que falta: abra uma issue. O guia está em
+Uma correção factual (com a fonte), um link que deixou de funcionar ou um identificador que falta: abra uma issue. O guia está em
 [CONTRIBUTING.md](CONTRIBUTING.md), em inglês, [português](docs/community/CONTRIBUTING.pt-BR.md), [español](docs/community/CONTRIBUTING.es.md),
 [italiano](docs/community/CONTRIBUTING.it.md) e [עברית](docs/community/CONTRIBUTING.he.md). O código de conduta é
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades seguem pelo relato privado em [SECURITY.md](SECURITY.md).
@@ -180,7 +180,7 @@ Uma correção de fato (com a fonte), um link que deixou de funcionar ou um iden
 </picture>
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
+[![Site](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
 
 ## Como citar
