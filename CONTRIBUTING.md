@@ -16,7 +16,7 @@ It must print `OK`: the graph parses, the context is schema.org, there is exactl
 
 ## Rules
 
-1. **`person.jsonld` is a copy of what the site publishes.** Never edit it by hand; the three contact fields that `capture.json` lists under `omitted` stay out. To change a fact, change the site, capture
+1. **`person.jsonld` is a copy of what the site publishes.** Never edit it by hand; the three contact fields that `capture.json` lists under `omitted` stay out. To change a fact, change the site, capture New functionality (a script, a check, a table) comes with a test in `tests_readme/` (`python3 -I -m unittest discover -s tests_readme`), added in the same pull request; the CI runs the suite on every pull request.
    the first `application/ld+json` block of the home page again, replace the file and run
    `python3 -I scripts/validate.py --record <utc-time>`.
 2. **No private data.** Only what the site already shows publicly; no personal paths, tokens or private e-mail addresses.
