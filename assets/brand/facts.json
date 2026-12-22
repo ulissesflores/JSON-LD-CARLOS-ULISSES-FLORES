@@ -1,0 +1,28 @@
+{
+  "nodes": 43,
+  "by_type": {
+    "WebSite": 15,
+    "EducationalOccupationalCredential": 9,
+    "CollegeOrUniversity": 7,
+    "Organization": 6,
+    "Occupation": 3,
+    "Person": 1,
+    "other": 2
+  },
+  "person_properties": 20,
+  "same_as": 15,
+  "identifiers": 13,
+  "links": {
+    "sameAs": 15,
+    "identifier": 13,
+    "hasCredential": 9,
+    "alumniOf": 7,
+    "memberOf": 6,
+    "affiliation": 6,
+    "hasOccupation": 3,
+    "knowsAbout": 21
+  },
+  "omitted": 3,
+  "captured_date": "2026-12-22",
+  "canonical_sha256": "985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f"
+}
