@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-he-dark.svg">
-  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: הגרף ש-ulissesflores.com מפרסם על Carlos Ulisses Flores כולל 43 צמתים, Person אחד עם 15 קישורי sameAs; הועתק ב-2026-12-22 ונבדק בסקריפט." src="assets/brand/banner-he-light.svg" width="100%">
+  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: הגרף ש-ulissesflores.com מפרסם על Carlos Ulisses Flores כולל 43 צמתים ו-15 קישורי sameAs; הועתק ב-2026-12-22 ונבדק בסקריפט." src="assets/brand/banner-he-light.svg" width="100%">
 </picture>
 
 **הנתונים המובנים ש-ulissesflores.com מפרסם על Carlos Ulisses Flores, שמורים בעותק מתוארך שסקריפט יכול לבדוק: 43 צמתים, Person אחד, 15 קישורי `sameAs`.**
@@ -96,7 +96,7 @@ python3 -I -m unittest discover -s tests_readme
 NOTE plain http address kept as published: http://lattes.cnpq.br/6905246706890561
 OK 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f
 ..............
-Ran 16 tests
+Ran 16 tests in 0.02s
 
 OK
 ```

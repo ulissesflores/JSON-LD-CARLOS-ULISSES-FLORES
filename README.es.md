@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: el grafo que ulissesflores.com publica sobre Carlos Ulisses Flores tiene 43 nodos, una Person con 15 enlaces sameAs; copiado el 2026-12-22 y comprobado por script." src="assets/brand/banner-es-light.svg" width="100%">
+  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: el grafo que ulissesflores.com publica sobre Carlos Ulisses Flores tiene 43 nodos y 15 enlaces sameAs; copiado el 2026-12-22 y comprobado por script." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
 **Los datos estructurados que ulissesflores.com publica sobre Carlos Ulisses Flores, guardados en una copia fechada que un script puede comprobar: 43 nodos, una Person, 15 enlaces `sameAs`.**
@@ -87,7 +87,7 @@ Salida esperada:
 NOTE plain http address kept as published: http://lattes.cnpq.br/6905246706890561
 OK 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f
 ..............
-Ran 16 tests
+Ran 16 tests in 0.02s
 
 OK
 ```
