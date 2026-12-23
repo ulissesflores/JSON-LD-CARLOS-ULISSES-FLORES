@@ -352,7 +352,7 @@ class TestReadmes(unittest.TestCase):
             numeros = _numeros(" ".join(linhas[ini:fim]))
             esperado = Counter(
                 _normaliza(mb.fmt(f[k], lang, 0).replace("\u200e", ""))
-                for k in ("nodes", "person_properties", "same_as", "identifiers")
+                for k in ("nodes", "same_as", "identifiers")
             )
             self.assertEqual(
                 dict(esperado - numeros), {}, f"{nome}: callout lacks a number"

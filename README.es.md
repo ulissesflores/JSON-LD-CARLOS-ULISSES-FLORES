@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: el grafo que ulissesflores.com publica sobre Carlos Ulisses Flores tiene 43 nodos y 15 enlaces sameAs; copiado el 2026-12-22 y verificado mediante un script." src="assets/brand/banner-es-light.svg" width="100%">
+  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: El grafo que ulissesflores.com publica sobre Carlos Ulisses Flores: 43 nodos y 15 enlaces sameAs; copiado el 2026-12-22 y comprobado por script." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
 **Los datos estructurados que ulissesflores.com publica sobre Carlos Ulisses Flores, guardados en una copia fechada que un script puede comprobar: 43 nodos, una Person, 15 enlaces `sameAs`.**
@@ -19,7 +19,7 @@
 
 > [!IMPORTANT]
 > **Hallazgo.** El grafo que https://ulissesflores.com/ publicó el **2026-12-22 (08:35 UTC)** tiene **43 nodos** (las entradas de primer
-> nivel de `@graph`): una Person con **20 propiedades**, **15 enlaces `sameAs`** y **13 entradas `identifier`** (entre ellas ORCID y Lattes),
+> nivel de `@graph`): una Person con **15 enlaces `sameAs`** y **13 entradas `identifier`** (entre ellas ORCID y Lattes),
 > las organizaciones, credenciales, universidades y ocupaciones a las que apunta la Person y los nodos de sitio web del grafo.
 > Tres campos de contacto de una organización quedaron fuera de la copia; el resto es el grafo tal como lo publicó la página, y el
 > SHA-256 de la copia está registrado en `capture.json`.
@@ -31,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="43 nodos de primer nivel del grafo: persona, organizaciones, credenciales, universidades, ocupaciones y sitios web; 20 propiedades del único nodo Person; 15 enlaces sameAs de la Person a perfiles y páginas en otros lugares; 3 campos de contacto de la organización dejados fuera de esta copia" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="43 nodos de primer nivel en el grafo, uno de ellos la Person; 20 propiedades del único nodo Person (las palabras clave @id y @type no cuentan); 15 enlaces sameAs de la Person a perfiles y páginas; 3 campos de contacto de una organización fuera de esta copia" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 Este repositorio no acompaña a ningún artículo. Su fuente es la página de inicio de <https://ulissesflores.com/>, cuyo primer
@@ -49,7 +49,7 @@ descritos en torno a ella.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-es-dark.svg">
-  <img alt="Nodos de primer nivel del grafo por tipo de schema.org: WebSite 15, EducationalOccupationalCredential 9, CollegeOrUniversity 7, Organization 6, Occupation 3, Person 1, Otros 2" src="assets/brand/chart-es-light.svg" width="100%">
+  <img alt="Nodos de primer nivel del grafo, por tipo de schema.org: WebSite 15; EducationalOccupationalCredential 9; CollegeOrUniversity 7; Organization 6; Occupation 3; Person 1; Otros 2" src="assets/brand/chart-es-light.svg" width="100%">
 </picture>
 
 ## Véalo funcionar

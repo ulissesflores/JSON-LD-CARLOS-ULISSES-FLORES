@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-he-dark.svg">
-  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: הגרף ש-ulissesflores.com מפרסם על Carlos Ulisses Flores כולל 43 צמתים, ובהם צומת Person אחד עם 15 קישורי sameAs; הועתק ב-2026-12-22 ונבדק בסקריפט." src="assets/brand/banner-he-light.svg" width="100%">
+  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: הגרף ש-ulissesflores.com מפרסם על Carlos Ulisses Flores: ‎43 צמתים ו-‎15 קישורי sameAs; הועתק ב-2026-12-22 ונבדק בסקריפט." src="assets/brand/banner-he-light.svg" width="100%">
 </picture>
 
 **הנתונים המובנים ש-ulissesflores.com מפרסם על Carlos Ulisses Flores, שמורים בעותק מתוארך שסקריפט יכול לבדוק: 43 צמתים, Person אחד, 15 קישורי `sameAs`.**
@@ -19,7 +19,7 @@
 
 > [!IMPORTANT]
 > **ממצא.** הגרף שפרסם האתר <https://ulissesflores.com/> ב-**2026-12-22 (08:35 UTC)** כולל **43 צמתים** (הערכים ברמה העליונה של
-> `@graph`): Person אחד עם **20 תכונות**, **15 קישורי `sameAs`** ו-**13 ערכי `identifier`** (ביניהם ORCID ו-Lattes),
+> `@graph`): Person אחד עם **15 קישורי `sameAs`** ו-**13 ערכי `identifier`** (ביניהם ORCID ו-Lattes),
 > הארגונים, ההסמכות, האוניברסיטאות ומשלחי היד שצומת ה־Person מצביע עליהם, וצמתי האתרים של הגרף.
 > שלושה שדות פרטי קשר של ארגון הושמטו מהעותק; השאר הוא הגרף כפי שפורסם בדף, וה-SHA-256 של העותק רשום ב-`capture.json`.
 
@@ -30,7 +30,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-he-dark.svg">
-  <img alt="43 צמתים ברמה העליונה בגרף: אדם, ארגונים, הסמכות, אוניברסיטאות, משלחי יד ואתרים; 20 תכונות בצומת ה-Person היחיד; 15 קישורי sameAs מה-Person לפרופילים ולדפים במקומות אחרים; 3 שדות פרטי קשר של הארגון שהושמטו מהעותק הזה" src="assets/brand/cards-he-light.svg" width="100%">
+  <img alt="‎43 צמתים ברמה העליונה בגרף, אחד מהם ה-Person; ‎20 תכונות בצומת ה-Person היחיד (מילות המפתח @id ו-@type אינן נספרות); ‎15 קישורי sameAs מה-Person לפרופילים ולדפים; ‎3 שדות פרטי קשר של ארגון שאינם בעותק הזה" src="assets/brand/cards-he-light.svg" width="100%">
 </picture>
 
 <div dir="rtl">
@@ -51,7 +51,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-he-dark.svg">
-  <img alt="הצמתים ברמה העליונה של הגרף לפי סוג ב-schema.org: WebSite 15, EducationalOccupationalCredential 9, CollegeOrUniversity 7, Organization 6, Occupation 3, Person 1, אחרים 2" src="assets/brand/chart-he-light.svg" width="100%">
+  <img alt="הצמתים ברמה העליונה של הגרף, לפי סוג ב-schema.org: WebSite ‎15; EducationalOccupationalCredential ‎9; CollegeOrUniversity ‎7; Organization ‎6; Occupation ‎3; Person ‎1; אחרים ‎2" src="assets/brand/chart-he-light.svg" width="100%">
 </picture>
 
 <div dir="rtl">

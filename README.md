@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: the graph ulissesflores.com publishes about Carlos Ulisses Flores has 43 nodes, one Person with 15 sameAs links; copied on 2026-12-22 and checked by a script." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: The graph ulissesflores.com publishes about Carlos Ulisses Flores: 43 nodes, one Person with 15 sameAs links; copied on 2026-12-22 and checked by a script." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
 **The structured data that ulissesflores.com publishes about its author, kept as a dated copy that a script can check: 43 nodes, one Person, 15 `sameAs` links.**
@@ -19,7 +19,7 @@
 
 > [!IMPORTANT]
 > **Finding.** The graph that https://ulissesflores.com/ published on **2026-12-22 (08:35 UTC)** has **43 nodes** (the top-level entries of
-> `@graph`): one Person with **20 properties**, **15 `sameAs` links** and **13 `identifier` entries** (ORCID and Lattes among them),
+> `@graph`): one Person with **15 `sameAs` links** and **13 `identifier` entries** (ORCID and Lattes among them),
 > the organisations, credentials, universities and occupations that the Person points to, and the website nodes of the graph.
 > Three contact fields of an organisation were left out of the copy; the rest is the graph as the page published it, and the
 > SHA-256 of the copy is recorded in `capture.json`.
@@ -31,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="43 top-level nodes in the graph: person, organisations, credentials, universities, occupations and websites; 20 properties on the single Person node; 15 sameAs links from the Person to profiles and pages elsewhere; 3 contact fields of the organisation left out of this copy" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="43 top-level nodes in the graph, one of them the Person; 20 properties on the single Person node (the keywords @id and @type are not counted); 15 sameAs links from the Person to profiles and pages; 3 contact fields of an organisation left out of this copy" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 This repository accompanies no article. Its source is the home page of <https://ulissesflores.com/>, whose first
@@ -49,7 +49,7 @@ described around the person.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-en-dark.svg">
-  <img alt="The top-level nodes of the graph by schema.org type: WebSite 15, EducationalOccupationalCredential 9, CollegeOrUniversity 7, Organization 6, Occupation 3, Person 1, Other 2" src="assets/brand/chart-en-light.svg" width="100%">
+  <img alt="The top-level nodes of the graph, by schema.org type: WebSite 15; EducationalOccupationalCredential 9; CollegeOrUniversity 7; Organization 6; Occupation 3; Person 1; Other 2" src="assets/brand/chart-en-light.svg" width="100%">
 </picture>
 
 ## See it work
