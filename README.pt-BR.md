@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
-  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: o grafo que ulissesflores.com publica sobre Carlos Ulisses Flores tem 43 nós, uma Person com 15 links sameAs; copiado em 2026-12-22 e verificado por um script." src="assets/brand/banner-pt-BR-light.svg" width="100%">
+  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: O grafo que ulissesflores.com publica sobre Carlos Ulisses Flores: 43 nós, uma Person com 15 links sameAs; copiado em 2026-12-23 e conferido por script." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
 **Os dados estruturados que ulissesflores.com publica sobre Carlos Ulisses Flores, guardados em uma cópia datada que um script consegue conferir: 43 nós, uma Person, 15 links `sameAs`.**
@@ -13,14 +13,14 @@
 ![dados e texto: CC BY 4.0](https://img.shields.io/badge/data%20%26%20text-CC--BY--4.0-0f766e)
 ![código: MIT](https://img.shields.io/badge/code-MIT-0f766e)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-0f766e)
-![capturado em 2026-12-22](https://img.shields.io/badge/captured-2026--12--22-c2410c)
+![capturado em 2026-12-23](https://img.shields.io/badge/captured-2026--12--23-c2410c)
 
 </div>
 
 > [!IMPORTANT]
-> **Achado.** O grafo que https://ulissesflores.com/ publicou em **2026-12-22 (08:35 UTC)** tem **43 nós** (as entradas de primeiro
-> nível de `@graph`): uma Person com **20 propriedades**, **15 links `sameAs`** e **13 entradas `identifier`** (entre elas ORCID e Lattes),
-> as organizações, credenciais, universidades e ocupações para as quais a Person aponta e os nós de site do grafo.
+> **Achado.** O grafo que https://ulissesflores.com/ publicou em **2026-12-23 (11:50 UTC)** tem **43 nós** (as entradas de primeiro
+> nível de `@graph`): uma Person com **15 links `sameAs`** e **13 entradas `identifier`** (entre elas ORCID e Lattes),
+> organizações (entre elas um órgão público), credenciais, universidades, ocupações, um serviço profissional e os nós de site.
 > Três campos de contato de uma organização ficaram fora da cópia; o resto é o grafo como a página o publicou, e o SHA-256 da
 > cópia está registrado em `capture.json`.
 
@@ -31,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="43 nós de primeiro nível no grafo: pessoa, organizações, credenciais, universidades, ocupações e sites; 20 propriedades do único nó Person; 15 links sameAs da Person para perfis e páginas em outros lugares; 3 campos de contato da organização deixados fora desta cópia" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="43 nós de primeiro nível no grafo, um deles a Person; 20 propriedades do único nó Person (as palavras-chave @id e @type não contam); 15 links sameAs da Person para perfis e páginas; 3 campos de contato de uma organização fora desta cópia" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Este repositório não acompanha artigo. A fonte é a página inicial de <https://ulissesflores.com/>, cujo primeiro bloco
@@ -42,14 +42,14 @@ descritos em torno dela.
 
 1. **Uma cópia que se pode citar e comparar.** `person.jsonld` é o grafo como foi capturado, formatado para leitura, com a data da captura e
    dois hashes em `capture.json`: um do bloco como foi publicado e um da cópia.
-2. **Dados de desambiguação em um só lugar.** Os identificadores (ORCID e Lattes entre 13), os 15 links `sameAs` e as propriedades de
+2. **Dados de desambiguação em um só lugar.** Os identificadores (13 entradas, entre elas ORCID e Lattes), os 15 links `sameAs` e as propriedades de
    desambiguação do próprio grafo, disponíveis para programas sem extrair dados da página.
 3. **Uma verificação que roda offline.** `scripts/validate.py` confere a forma do grafo e se o grafo é idêntico ao que foi capturado, e
-   `tests_readme/` confere os números desta página com o arquivo de onde eles são lidos.
+   `tests_readme/` confere com o arquivo a abertura, o Achado, as contagens das tabelas e as figuras.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-pt-BR-dark.svg">
-  <img alt="Nós de primeiro nível do grafo por tipo do schema.org: WebSite 15, EducationalOccupationalCredential 9, CollegeOrUniversity 7, Organization 6, Occupation 3, Person 1, Outros 2" src="assets/brand/chart-pt-BR-light.svg" width="100%">
+  <img alt="Nós de primeiro nível do grafo, por tipo do schema.org: WebSite 15; EducationalOccupationalCredential 9; CollegeOrUniversity 7; Organization 6; Occupation 3; Person 1; Outros 2" src="assets/brand/chart-pt-BR-light.svg" width="100%">
 </picture>
 
 ## Veja funcionando
@@ -66,7 +66,7 @@ descritos em torno dela.
 | | |
 |---|---|
 | Fonte | o primeiro bloco `application/ld+json` da página inicial de https://ulissesflores.com/ |
-| Capturado | 2026-12-22, 08:35 UTC |
+| Capturado | 2026-12-23, 11:50 UTC |
 | Fora da cópia | 3 campos de contato de uma organização, listados com o motivo em `capture.json` |
 | Grafo | 43 nós, um deles a Person |
 | Hash | SHA-256 da forma canônica, em `capture.json` (`canonical_sha256`) |
@@ -86,10 +86,10 @@ Saída esperada:
 
 ```text
 NOTE plain http address kept as published: http://lattes.cnpq.br/6905246706890561
-OK 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f
-....................
+OK 1b47c4136e33447a49e86ee3aa2880c03ca2157eadcae45fb280c8ba6a6bb0ff
+.....................
 ----------------------------------------------------------------------
-Ran 20 tests in 0.02s
+Ran 21 tests in 0.02s
 
 OK
 ```
@@ -116,7 +116,7 @@ publicado.
 
 | Propriedade | Entradas | Aponta para |
 |---|---:|---|
-| `sameAs` | 15 | perfis e páginas em outros lugares, entre eles a página inicial |
+| `sameAs` | 15 | perfis e páginas, entre eles a página inicial |
 | `identifier` | 13 | identificadores (entre eles ORCID e Lattes) e pontuações |
 | `hasCredential` | 9 | nós de credencial |
 | `alumniOf` | 7 | nós de universidade |
@@ -134,7 +134,7 @@ O grafo não declara DOI nem lista de publicações: ele identifica a pessoa, n�
 | O arquivo é analisado sem erro, o contexto é schema.org, exatamente uma `Person` contém o identificador ORCID 0000-0002-6034-7765 e nenhum par de nós de primeiro nível compartilha um `@id` | Que alguma afirmação do grafo seja verdadeira: títulos, datas, credenciais, afiliações |
 | `person.jsonld` é o grafo que `capture.json` registra, pelo SHA-256 da forma canônica | Que a cópia seja igual à página no ar hoje: o site é a fonte da verdade |
 | Os 3 campos de contato deixados fora não estão na cópia e estão listados com o motivo | Que os endereços do grafo respondam: o repositório não os consulta |
-| Os números principais, as duas tabelas e os textos das figuras são lidos do arquivo e conferidos por `tests_readme/` | Que todas as propriedades sejam termos válidos do schema.org: o vocabulário não é validado |
+| Os números da abertura e do Achado, as contagens das duas tabelas e os textos das figuras são lidos do arquivo e conferidos por `tests_readme/` | Que todas as propriedades sejam termos válidos do schema.org: o vocabulário não é validado |
 
 ## Integridade
 
@@ -155,7 +155,7 @@ python3 -I -m unittest discover -s tests_readme   # números, figuras, cinco REA
 person.jsonld          o grafo, formatado, sem os 3 campos listados em capture.json
 capture.json           fonte, data da captura, campos omitidos e o motivo, os dois hashes
 scripts/validate.py    a verificação que roda no CI
-tests_readme/          verifica os números desta página, as figuras, os cinco READMEs e o grafo
+tests_readme/          confere a abertura, o Achado, as contagens das tabelas, as figuras e o grafo
 assets/brand/          banner, cartões de achado e gráfico desenhados por código a partir de person.jsonld; marca do laboratório
 assets/demo/           gravação da execução da verificação no terminal
 docs/adr/              decisões
@@ -193,7 +193,7 @@ Até a emissão de um DOI, cite o repositório, a versão e a captura (data e ha
   title   = {JSON-LD identity record of Carlos Ulisses Flores},
   year    = {2026},
   version = {0.1.0},
-  note    = {Capture of 2026-12-22T08:35:17Z; canonical_sha256 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f},
+  note    = {Capture of 2026-12-23T11:50:09Z; canonical_sha256 1b47c4136e33447a49e86ee3aa2880c03ca2157eadcae45fb280c8ba6a6bb0ff},
   url     = {https://github.com/ulissesflores/JSON-LD-CARLOS-ULISSES-FLORES}
 }
 ```

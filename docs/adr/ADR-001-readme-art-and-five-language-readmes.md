@@ -52,4 +52,4 @@ permanent repository without helping anyone to check the file.
   with `python3 assets/brand/make_brand.py` and update the five README files in the same pull request, or the CI fails.
 - The recording prints the hash of the graph, so a new capture needs a new recording.
 - The code of this change (`assets/brand/make_brand.py`, `tests_readme/`) carries the SPDX identifier MIT, as
-  `scripts/validate.py` does; the repository has no copy of the MIT text yet.
+  `scripts/validate.py` does; the text of the license is in `LICENSES/MIT.txt`.

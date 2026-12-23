@@ -877,7 +877,7 @@
     {
       "@id": "https://ulissesflores.com/#codexhash-labs",
       "@type": "Organization",
-      "name": "pt-BR: Codex Hash Labs",
+      "name": "Codex Hash Labs",
       "url": "https://codexhash.com/labs",
       "parentOrganization": {
         "@id": "https://ulissesflores.com/#codexhash"
@@ -887,7 +887,7 @@
     {
       "@id": "https://ulissesflores.com/#codexhash-education",
       "@type": "Organization",
-      "name": "pt-BR: Codex Hash Education",
+      "name": "Codex Hash Education",
       "url": "https://codexhash.com/education",
       "parentOrganization": {
         "@id": "https://ulissesflores.com/#codexhash"

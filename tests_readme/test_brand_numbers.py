@@ -323,6 +323,40 @@ class TestReadmes(unittest.TestCase):
             for s in esperado:
                 self.assertTrue(s in texto, f"{nome} lacks {s}")
 
+    def test_opening_hash_version_and_omitted_fields(self) -> None:
+        """The opening line, the printed hash, the version and the count of omitted fields come from the files."""
+        fatos = json.loads((BRAND / "facts.json").read_text(encoding="utf-8"))
+        captura = json.loads((RAIZ / "capture.json").read_text(encoding="utf-8"))
+        pessoa = _pessoa()
+        versao = json.loads((RAIZ / "codemeta.json").read_text(encoding="utf-8"))[
+            "version"
+        ]
+        zenodo = json.loads((RAIZ / ".zenodo.json").read_text(encoding="utf-8"))
+        self.assertEqual(zenodo["version"], versao)
+        self.assertIn(
+            f"\nversion: {versao}\n", (RAIZ / "CITATION.cff").read_text("utf-8")
+        )
+        tres = {
+            "en": "Three contact fields",
+            "pt-BR": "Três campos de contato",
+            "es": "Tres campos de contacto",
+            "it": "Tre campi di contatto",
+            "he": "שלושה שדות פרטי קשר",
+        }
+        self.assertEqual(len(captura["omitted"]), 3)
+        for lang, nome in LANGS.items():
+            texto = (RAIZ / nome).read_text(encoding="utf-8")
+            abertura = next(x for x in texto.splitlines() if x.startswith("**"))
+            self.assertEqual(
+                re.findall(r"\d+", abertura),
+                [str(fatos["nodes"]), str(len(pessoa["sameAs"]))],
+                nome,
+            )
+            hashes = re.findall(r"\b[0-9a-f]{64}\b", texto)
+            self.assertEqual(hashes, [captura["canonical_sha256"]] * 2, nome)
+            self.assertIn(f"version = {{{versao}}}", texto, nome)
+            self.assertIn(tres[lang], texto, nome)
+
     def test_alt_das_figuras_tem_os_numeros_do_desenho(self) -> None:
         """The ``alt`` of each picture carries the same numbers as the ``<title>`` of its SVG."""
         for lang, nome in LANGS.items():
@@ -352,7 +386,7 @@ class TestReadmes(unittest.TestCase):
             numeros = _numeros(" ".join(linhas[ini:fim]))
             esperado = Counter(
                 _normaliza(mb.fmt(f[k], lang, 0).replace("\u200e", ""))
-                for k in ("nodes", "person_properties", "same_as", "identifiers")
+                for k in ("nodes", "same_as", "identifiers")
             )
             self.assertEqual(
                 dict(esperado - numeros), {}, f"{nome}: callout lacks a number"

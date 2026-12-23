@@ -20,11 +20,11 @@ Outputs
 How to run
 ----------
 ``python3 scripts/validate.py``. After a new capture of the page, ``python3 scripts/validate.py --record
-<UTC timestamp>`` rewrites the hashes and the date in ``capture.json``.
+<UTC timestamp>`` rewrites the date and the hash of the copy in ``capture.json``.
 
 Status
 ------
-Measured on the capture of 2026-12-22; no claim here is about the truth of a fact in the graph, only about
+Measured on the capture of 2026-12-23; no claim here is about the truth of a fact in the graph, only about
 its form and its identity with the capture.
 
 Author: Carlos Ulisses Flores, ORCID 0000-0002-6034-7765,

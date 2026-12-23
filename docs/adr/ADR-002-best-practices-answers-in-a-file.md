@@ -12,8 +12,8 @@ releases: it is delivered continuously from `main`, so several answers are N/A o
 
 ## Decision
 
-1. `.bestpractices.json` is added at the root. It records only criteria that are true on `main` (Met, N/A, and the two
-   Unmet ones that measure coverage and dynamic analysis); criteria that are not measured are left out, so the file does
+1. `.bestpractices.json` is added at the root. It records only criteria that are true on `main` (Met, N/A, and the
+   Unmet ones for version tags, test coverage and dynamic analysis); criteria that are not measured are left out, so the file does
    not go stale when something changes.
 2. The README tests are named as the test suite, next to the validator, in the guide and in the pull request template.
 3. The contribution guide (five languages) and the pull request template ask for a test with new functionality, and the

@@ -105,6 +105,10 @@ def wrap(s: str, width: int) -> list[str]:
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False) -> str:
     """Return an SVG text element; ``anchor`` is visual (``start`` = left edge, also in RTL)."""
     d = ' direction="rtl" unicode-bidi="plaintext"' if rtl else ""
+    if rtl:
+        # "plaintext" takes the direction from the first letter: the mark keeps a line that starts
+        # with a Latin word running from right to left.
+        s = "\u200f" + s
     if rtl and anchor in ("start", "end"):
         anchor = "end" if anchor == "start" else "start"
     fam = MONO if mono else FONT
@@ -478,10 +482,10 @@ SPEC = {
             tag="The graph ulissesflores.com publishes about Carlos Ulisses Flores: {nodes} nodes, one Person with {sameas} sameAs links; copied on {date} and checked by a script.",
             chips="schema.org  ·  JSON-LD  ·  validator in the standard library  ·  hash of the graph in capture.json",
             cards=[
-                "top-level nodes in the graph: person, organisations, credentials, universities, occupations and websites",
+                "top-level nodes in the graph, one of them the Person",
                 "properties on the single Person node (the keywords @id and @type are not counted)",
-                "sameAs links from the Person to profiles and pages elsewhere, ORCID and Lattes among them",
-                "contact fields of the organisation left out of this copy and listed in capture.json",
+                "sameAs links from the Person to profiles and pages",
+                "contact fields of an organisation left out of this copy",
             ],
             chart_title="The top-level nodes of the graph, by schema.org type",
             note='"Other" is GovernmentOrganization and ProfessionalService (also typed Service); counted from person.jsonld.',
@@ -491,23 +495,23 @@ SPEC = {
             tag="O grafo que ulissesflores.com publica sobre Carlos Ulisses Flores: {nodes} nós, uma Person com {sameas} links sameAs; copiado em {date} e conferido por script.",
             chips="schema.org  ·  JSON-LD  ·  validador só com a biblioteca padrão  ·  hash do grafo em capture.json",
             cards=[
-                "nós de primeiro nível no grafo: pessoa, organizações, credenciais, universidades, ocupações e sites",
+                "nós de primeiro nível no grafo, um deles a Person",
                 "propriedades do único nó Person (as palavras-chave @id e @type não contam)",
-                "links sameAs da Person para perfis e páginas em outros lugares, entre eles ORCID e Lattes",
-                "campos de contato da organização deixados fora desta cópia e listados em capture.json",
+                "links sameAs da Person para perfis e páginas",
+                "campos de contato de uma organização fora desta cópia",
             ],
             chart_title="Nós de primeiro nível do grafo, por tipo do schema.org",
             note='"Outros" reúne GovernmentOrganization e ProfessionalService (também tipado como Service); contagem lida de person.jsonld.',
         ),
         "es": dict(
             title="Un perfil JSON-LD en copia fechada y verificable",
-            tag="El grafo que ulissesflores.com publica sobre Carlos Ulisses Flores: {nodes} nodos y {sameas} enlaces sameAs; copiado el {date} y comprobado por script.",
+            tag="El grafo que ulissesflores.com publica sobre su autor: {nodes} nodos, una Person con {sameas} enlaces sameAs; copiado el {date} y comprobado por script.",
             chips="schema.org  ·  JSON-LD  ·  validador solo con la biblioteca estándar  ·  hash del grafo en capture.json",
             cards=[
-                "nodos de primer nivel: persona, organizaciones, credenciales, universidades, ocupaciones y sitios web",
+                "nodos de primer nivel en el grafo, uno de ellos la Person",
                 "propiedades del único nodo Person (las palabras clave @id y @type no cuentan)",
-                "enlaces sameAs de la Person a perfiles y páginas en otros lugares, entre ellos ORCID y Lattes",
-                "campos de contacto de la organización dejados fuera de esta copia y listados en capture.json",
+                "enlaces sameAs de la Person a perfiles y páginas",
+                "campos de contacto de una organización fuera de esta copia",
             ],
             chart_title="Nodos de primer nivel del grafo, por tipo de schema.org",
             note='"Otros" reúne GovernmentOrganization y ProfessionalService (también tipado como Service); recuento leído de person.jsonld.',
@@ -517,23 +521,23 @@ SPEC = {
             tag="Il grafo che ulissesflores.com pubblica su Carlos Ulisses Flores: {nodes} nodi, una Person con {sameas} link sameAs; copiato il {date} e controllato da uno script.",
             chips="schema.org  ·  JSON-LD  ·  validatore con la sola libreria standard  ·  hash del grafo in capture.json",
             cards=[
-                "nodi di primo livello: persona, organizzazioni, credenziali, università, occupazioni e siti web",
+                "nodi di primo livello nel grafo, uno dei quali la Person",
                 "proprietà dell'unico nodo Person (le parole chiave @id e @type non contano)",
-                "link sameAs dalla Person a profili e pagine altrove, tra cui ORCID e Lattes",
-                "campi di contatto dell'organizzazione lasciati fuori da questa copia ed elencati in capture.json",
+                "link sameAs dalla Person a profili e pagine",
+                "campi di contatto di un'organizzazione fuori da questa copia",
             ],
             chart_title="Nodi di primo livello del grafo, per tipo di schema.org",
             note='"Altri" riunisce GovernmentOrganization e ProfessionalService (tipizzato anche come Service); conteggio letto da person.jsonld.',
         ),
         "he": dict(
             title="פרופיל JSON-LD בעותק מתוארך שניתן לבדוק",
-            tag="הגרף ש-ulissesflores.com מפרסם על Carlos Ulisses Flores: {nodes} צמתים ו-{sameas} קישורי sameAs; הועתק ב-{date} ונבדק בסקריפט.",
+            tag="הגרף ש-ulissesflores.com מפרסם על המחבר: {nodes} צמתים, Person אחד עם {sameas} קישורי sameAs; הועתק ב-{date} ונבדק בסקריפט.",
             chips="schema.org  ·  JSON-LD  ·  מאמת בספרייה הסטנדרטית בלבד  ·  גיבוב הגרף ב-capture.json",
             cards=[
-                "צמתים ברמה העליונה בגרף: אדם, ארגונים, הסמכות, אוניברסיטאות, משלחי יד ואתרים",
+                "צמתים ברמה העליונה בגרף, אחד מהם ה-Person",
                 "תכונות בצומת ה-Person היחיד (מילות המפתח @id ו-@type אינן נספרות)",
-                "קישורי sameAs מה-Person לפרופילים ולדפים במקומות אחרים, ביניהם ORCID ו-Lattes",
-                "שדות קשר של הארגון שהושארו מחוץ לעותק הזה ורשומים ב-capture.json",
+                "קישורי sameAs מה-Person לפרופילים ולדפים",
+                "שדות פרטי קשר של ארגון שאינם בעותק הזה",
             ],
             chart_title="הצמתים ברמה העליונה של הגרף, לפי סוג ב-schema.org",
             note='"אחרים" הם GovernmentOrganization ו-ProfessionalService (שסומן גם Service); הספירה נקראת מ-person.jsonld.',
