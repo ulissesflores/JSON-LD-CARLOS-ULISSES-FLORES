@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 # Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 #
-# Dependabot: proposes updates of the pinned GitHub Actions and of the Python requirements.
+# Dependabot: proposes updates of the pinned GitHub Actions.
 #
 # Updates arrive as pull requests and change nothing by themselves; a sealed or released environment
 # only changes in a deliberate new version of this repository.

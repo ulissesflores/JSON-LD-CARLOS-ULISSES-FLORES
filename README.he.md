@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-he-dark.svg">
-  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: הגרף ש-ulissesflores.com מפרסם על Carlos Ulisses Flores: ‎43 צמתים ו-‎15 קישורי sameAs; הועתק ב-2026-12-22 ונבדק בסקריפט." src="assets/brand/banner-he-light.svg" width="100%">
+  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: הגרף ש-ulissesflores.com מפרסם על המחבר: ‎43 צמתים, Person אחד עם ‎15 קישורי sameAs; הועתק ב-2026-12-23 ונבדק בסקריפט." src="assets/brand/banner-he-light.svg" width="100%">
 </picture>
 
 **הנתונים המובנים ש-ulissesflores.com מפרסם על Carlos Ulisses Flores, שמורים בעותק מתוארך שסקריפט יכול לבדוק: 43 צמתים, Person אחד, 15 קישורי `sameAs`.**
@@ -13,14 +13,14 @@
 ![נתונים וטקסט: CC BY 4.0](https://img.shields.io/badge/data%20%26%20text-CC--BY--4.0-0f766e)
 ![קוד: MIT](https://img.shields.io/badge/code-MIT-0f766e)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-0f766e)
-![נלכד ב-2026-12-22](https://img.shields.io/badge/captured-2026--12--22-c2410c)
+![נלכד ב-2026-12-23](https://img.shields.io/badge/captured-2026--12--23-c2410c)
 
 </div>
 
 > [!IMPORTANT]
-> **ממצא.** הגרף שפרסם האתר <https://ulissesflores.com/> ב-**2026-12-22 (08:35 UTC)** כולל **43 צמתים** (הערכים ברמה העליונה של
+> **ממצא.** הגרף שפרסם האתר <https://ulissesflores.com/> ב-**2026-12-23 (11:50 UTC)** כולל **43 צמתים** (הערכים ברמה העליונה של
 > `@graph`): Person אחד עם **15 קישורי `sameAs`** ו-**13 ערכי `identifier`** (ביניהם ORCID ו-Lattes),
-> הארגונים, ההסמכות, האוניברסיטאות ומשלחי היד שצומת ה־Person מצביע עליהם, וצמתי האתרים של הגרף.
+> ארגונים (ביניהם גוף ממשלתי), הסמכות, אוניברסיטאות, משלחי יד, שירות מקצועי אחד וצמתי האתרים.
 > שלושה שדות פרטי קשר של ארגון הושמטו מהעותק; השאר הוא הגרף כפי שפורסם בדף, וה-SHA-256 של העותק רשום ב-`capture.json`.
 
 > [!WARNING]
@@ -42,10 +42,10 @@
 
 1. **עותק שאפשר לצטט ולהשוות.** `person.jsonld` הוא הגרף כפי שנלכד, מעוצב לקריאה, עם תאריך הלכידה ושני גיבובים
    ב-`capture.json`: האחד של המקטע כפי שפורסם והאחר של העותק.
-2. **נתונים להבחנה בין ישויות במקום אחד.** המזהים (ORCID ו-Lattes מתוך 13), 15 קישורי `sameAs` ותכונות ההבחנה של הגרף עצמו, זמינים
+2. **נתונים להבחנה בין ישויות במקום אחד.** המזהים (13 ערכים, ביניהם ORCID ו-Lattes), 15 קישורי `sameAs` ותכונות ההבחנה של הגרף עצמו, זמינים
    לתוכנות ללא צורך בחילוץ נתונים מדף האינטרנט.
-3. **בדיקה שרצה ללא חיבור.** `scripts/validate.py` בודק את צורת הגרף ושהגרף זהה לגרף שנלכד, ו-`tests_readme/` בודק את המספרים
-   בדף הזה מול הקובץ שממנו הם נקראים.
+3. **בדיקה שרצה ללא חיבור.** `scripts/validate.py` בודק את צורת הגרף ושהגרף זהה לגרף שנלכד, ו-`tests_readme/` בודק מול הקובץ
+   את הפתיחה, את הממצא, את הספירות בטבלאות ואת האיורים.
 
 </div>
 
@@ -74,7 +74,7 @@
 | | |
 |---|---|
 | מקור | המקטע הראשון של `application/ld+json` בדף הבית של https://ulissesflores.com/ |
-| נלכד | 2026-12-22, 08:35 UTC |
+| נלכד | 2026-12-23, 11:50 UTC |
 | מחוץ לעותק | 3 שדות פרטי קשר של ארגון, רשומים עם הסיבה ב-`capture.json` |
 | גרף | 43 צמתים, אחד מהם ה-Person |
 | גיבוב | SHA-256 של הצורה הקנונית, ב-`capture.json` (`canonical_sha256`) |
@@ -100,10 +100,10 @@ python3 -I -m unittest discover -s tests_readme
 
 ```text
 NOTE plain http address kept as published: http://lattes.cnpq.br/6905246706890561
-OK 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f
-....................
+OK 1b47c4136e33447a49e86ee3aa2880c03ca2157eadcae45fb280c8ba6a6bb0ff
+.....................
 ----------------------------------------------------------------------
-Ran 20 tests in 0.02s
+Ran 21 tests in 0.02s
 
 OK
 ```
@@ -131,7 +131,7 @@ OK
 
 | תכונה | ערכים | מצביעה על |
 |---|---:|---|
-| `sameAs` | 15 | פרופילים ודפים במקומות אחרים, ביניהם דף הבית |
+| `sameAs` | 15 | פרופילים ודפים, ביניהם דף הבית |
 | `identifier` | 13 | מזהים (ביניהם ORCID ו-Lattes) וציונים |
 | `hasCredential` | 9 | צמתי הסמכה |
 | `alumniOf` | 7 | צמתי אוניברסיטה |
@@ -149,7 +149,7 @@ OK
 | הניתוח התחבירי של הקובץ מסתיים ללא שגיאה, ההקשר שלו הוא schema.org, בדיוק `Person` אחד מכיל את מזהה ה־ORCID 0000-0002-6034-7765 ואין שני צמתים ברמה העליונה החולקים `@id` | שטענה כלשהי בגרף נכונה: תארים, תאריכים, הסמכות, שיוכים |
 | `person.jsonld` הוא הגרף המתועד ב-`capture.json`, לפי SHA-256 של הצורה הקנונית | שהעותק זהה לגרסה הנוכחית של הדף: האתר הוא המקור המוסמך |
 | 3 שדות הקשר שהושארו בחוץ אינם בעותק ורשומים עם הסיבה | שהכתובות בגרף עונות: המאגר אינו פונה אליהן |
-| המספרים הראשיים, שתי הטבלאות וטקסטי האיורים נקראים מהקובץ ונבדקים בידי `tests_readme/` | שכל התכונות הן מונחים תקפים של schema.org: אוצר המילים אינו מאומת |
+| המספרים בפתיחה ובממצא, הספירות בשתי הטבלאות וטקסטי האיורים נקראים מהקובץ ונבדקים בידי `tests_readme/` | שכל התכונות הן מונחים תקפים של schema.org: אוצר המילים אינו מאומת |
 
 ## שלמות
 
@@ -176,7 +176,7 @@ python3 -I -m unittest discover -s tests_readme   # מספרים, איורים, 
 person.jsonld          הגרף, מעוצב, בלי 3 השדות שרשומים ב-capture.json
 capture.json           מקור, תאריך הלכידה, שדות שהושמטו והסיבה, שני הגיבובים
 scripts/validate.py    הבדיקה שרצה ב-CI
-tests_readme/          מוודא את עקביות המספרים בדף הזה, האיורים, חמשת קובצי ה-README והגרף
+tests_readme/          בודק את הפתיחה, את הממצא, את הספירות בטבלאות, את האיורים ואת הגרף
 assets/brand/          באנר, כרטיסי ממצאים ותרשים שנוצרים בקוד מ-person.jsonld; סימן המעבדה
 assets/demo/           הקלטת הרצת הבדיקה במסוף
 docs/adr/              החלטות
@@ -221,7 +221,7 @@ docs/community/        מדריך לתרומה למאגר וקוד התנהגו�
   title   = {JSON-LD identity record of Carlos Ulisses Flores},
   year    = {2026},
   version = {0.1.0},
-  note    = {Capture of 2026-12-22T08:35:17Z; canonical_sha256 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f},
+  note    = {Capture of 2026-12-23T11:50:09Z; canonical_sha256 1b47c4136e33447a49e86ee3aa2880c03ca2157eadcae45fb280c8ba6a6bb0ff},
   url     = {https://github.com/ulissesflores/JSON-LD-CARLOS-ULISSES-FLORES}
 }
 ```

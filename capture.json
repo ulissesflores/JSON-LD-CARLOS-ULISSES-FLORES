@@ -1,12 +1,12 @@
 {
   "source": "https://ulissesflores.com/",
   "block": "first application/ld+json script of the home page (the graph that holds Person and Organization)",
-  "captured_utc": "2026-12-22T08:35:17Z",
-  "published_canonical_sha256": "50962417142de0d135a43d91b100b3f2c52fe8ca3a2936dfd339af792cf25417",
+  "captured_utc": "2026-12-23T11:50:09Z",
+  "published_canonical_sha256": "768c0434ba1d22eba01fd7f0be4599541d6dc44f1fa694fd0ed6df8140160885",
   "omitted": [
     {
       "path": "@graph[2].email",
-      "why": "a contact address stays out of a permanent copy; the site and SECURITY.md name the contact channel"
+      "why": "a contact address stays out of a permanent copy; the site names the contact channel"
     },
     {
       "path": "@graph[2].address.streetAddress",
@@ -17,6 +17,6 @@
       "why": "postal code of that street address, left on the site only"
     }
   ],
-  "canonical_sha256": "985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f",
+  "canonical_sha256": "1b47c4136e33447a49e86ee3aa2880c03ca2157eadcae45fb280c8ba6a6bb0ff",
   "canonical_form": "json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=False), UTF-8; canonical_sha256 is of person.jsonld, published_canonical_sha256 is of the block as published, before the omissions"
 }

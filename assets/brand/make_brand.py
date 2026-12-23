@@ -505,7 +505,7 @@ SPEC = {
         ),
         "es": dict(
             title="Un perfil JSON-LD en copia fechada y verificable",
-            tag="El grafo que ulissesflores.com publica sobre Carlos Ulisses Flores: {nodes} nodos y {sameas} enlaces sameAs; copiado el {date} y comprobado por script.",
+            tag="El grafo que ulissesflores.com publica sobre su autor: {nodes} nodos, una Person con {sameas} enlaces sameAs; copiado el {date} y comprobado por script.",
             chips="schema.org  ·  JSON-LD  ·  validador solo con la biblioteca estándar  ·  hash del grafo en capture.json",
             cards=[
                 "nodos de primer nivel en el grafo, uno de ellos la Person",
@@ -531,7 +531,7 @@ SPEC = {
         ),
         "he": dict(
             title="פרופיל JSON-LD בעותק מתוארך שניתן לבדוק",
-            tag="הגרף ש-ulissesflores.com מפרסם על Carlos Ulisses Flores: {nodes} צמתים ו-{sameas} קישורי sameAs; הועתק ב-{date} ונבדק בסקריפט.",
+            tag="הגרף ש-ulissesflores.com מפרסם על המחבר: {nodes} צמתים, Person אחד עם {sameas} קישורי sameAs; הועתק ב-{date} ונבדק בסקריפט.",
             chips="schema.org  ·  JSON-LD  ·  מאמת בספרייה הסטנדרטית בלבד  ·  גיבוב הגרף ב-capture.json",
             cards=[
                 "צמתים ברמה העליונה בגרף, אחד מהם ה-Person",

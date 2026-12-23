@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: Il grafo che ulissesflores.com pubblica su Carlos Ulisses Flores: 43 nodi, una Person con 15 link sameAs; copiato il 2026-12-22 e controllato da uno script." src="assets/brand/banner-it-light.svg" width="100%">
+  <img alt="JSON-LD-CARLOS-ULISSES-FLORES: Il grafo che ulissesflores.com pubblica su Carlos Ulisses Flores: 43 nodi, una Person con 15 link sameAs; copiato il 2026-12-23 e controllato da uno script." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
 **I dati strutturati che ulissesflores.com pubblica su Carlos Ulisses Flores, conservati in una copia datata che uno script può controllare: 43 nodi, una Person, 15 link `sameAs`.**
@@ -13,14 +13,14 @@
 ![dati e testo: CC BY 4.0](https://img.shields.io/badge/data%20%26%20text-CC--BY--4.0-0f766e)
 ![codice: MIT](https://img.shields.io/badge/code-MIT-0f766e)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-0f766e)
-![catturato il 2026-12-22](https://img.shields.io/badge/captured-2026--12--22-c2410c)
+![catturato il 2026-12-23](https://img.shields.io/badge/captured-2026--12--23-c2410c)
 
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Il grafo che https://ulissesflores.com/ ha pubblicato il **2026-12-22 (08:35 UTC)** ha **43 nodi** (le voci di primo
+> **Risultato.** Il grafo che https://ulissesflores.com/ ha pubblicato il **2026-12-23 (11:50 UTC)** ha **43 nodi** (le voci di primo
 > livello di `@graph`): una Person con **15 link `sameAs`** e **13 voci `identifier`** (tra cui ORCID e Lattes),
-> le organizzazioni, le credenziali, le università e le occupazioni a cui la Person rimanda e i nodi di sito web del grafo.
+> organizzazioni (tra cui un ente pubblico), credenziali, università, occupazioni, un servizio professionale e i nodi di sito web.
 > Tre campi di contatto di un'organizzazione sono stati lasciati fuori dalla copia; il resto è il grafo come la pagina lo ha
 > pubblicato, e lo SHA-256 della copia è registrato in `capture.json`.
 
@@ -42,10 +42,10 @@ descritti attorno a essa.
 
 1. **Una copia che si può citare e confrontare.** `person.jsonld` è il grafo come è stato catturato, formattato per la lettura, con la data della cattura e
    due hash in `capture.json`: uno del blocco come è stato pubblicato e uno della copia.
-2. **Dati di disambiguazione in un solo posto.** Gli identificatori (ORCID e Lattes tra 13), i 15 link `sameAs` e le proprietà di
+2. **Dati di disambiguazione in un solo posto.** Gli identificatori (13 voci, tra cui ORCID e Lattes), i 15 link `sameAs` e le proprietà di
    disambiguazione del grafo stesso, disponibili ai programmi senza dover estrarre i dati dalla pagina web.
 3. **Un controllo che si esegue offline.** `scripts/validate.py` controlla la forma del grafo e che il grafo sia identico a quello catturato, e
-   `tests_readme/` confronta i numeri di questa pagina con il file da cui sono letti.
+   `tests_readme/` confronta con il file l'apertura, il Risultato, i conteggi delle tabelle e le figure.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-it-dark.svg">
@@ -66,7 +66,7 @@ descritti attorno a essa.
 | | |
 |---|---|
 | Fonte | il primo blocco `application/ld+json` della pagina iniziale di https://ulissesflores.com/ |
-| Catturato | 2026-12-22, 08:35 UTC |
+| Catturato | 2026-12-23, 11:50 UTC |
 | Fuori dalla copia | 3 campi di contatto di un'organizzazione, elencati con il motivo in `capture.json` |
 | Grafo | 43 nodi, uno dei quali la Person |
 | Hash | SHA-256 della forma canonica, in `capture.json` (`canonical_sha256`) |
@@ -86,10 +86,10 @@ Output atteso:
 
 ```text
 NOTE plain http address kept as published: http://lattes.cnpq.br/6905246706890561
-OK 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f
-....................
+OK 1b47c4136e33447a49e86ee3aa2880c03ca2157eadcae45fb280c8ba6a6bb0ff
+.....................
 ----------------------------------------------------------------------
-Ran 20 tests in 0.02s
+Ran 21 tests in 0.02s
 
 OK
 ```
@@ -116,7 +116,7 @@ pubblicato.
 
 | Proprietà | Voci | Rimanda a |
 |---|---:|---|
-| `sameAs` | 15 | profili e pagine altrove, tra cui la pagina iniziale |
+| `sameAs` | 15 | profili e pagine, tra cui la pagina iniziale |
 | `identifier` | 13 | identificatori (tra cui ORCID e Lattes) e punteggi |
 | `hasCredential` | 9 | nodi di credenziale |
 | `alumniOf` | 7 | nodi di università |
@@ -134,7 +134,7 @@ Il grafo non dichiara alcun DOI né un elenco di pubblicazioni: identifica la pe
 | Il file viene analizzato senza errori, il suo contesto è schema.org, esattamente una `Person` contiene l'identificatore ORCID 0000-0002-6034-7765 e nessuna coppia di nodi di primo livello condivide un `@id` | Che un'affermazione del grafo sia vera: titoli, date, credenziali, affiliazioni |
 | `person.jsonld` è il grafo che `capture.json` registra, per SHA-256 della forma canonica | Che la copia sia uguale alla pagina online oggi: il sito è la fonte di verità |
 | I 3 campi di contatto omessi non sono nella copia e sono elencati con il motivo | Che gli indirizzi del grafo rispondano: il repository non li interroga |
-| I numeri principali, le due tabelle e i testi delle figure sono letti dal file e controllati da `tests_readme/` | Che tutte le proprietà siano termini validi di schema.org: il vocabolario non è validato |
+| I numeri dell'apertura e del Risultato, i conteggi delle due tabelle e i testi delle figure sono letti dal file e controllati da `tests_readme/` | Che tutte le proprietà siano termini validi di schema.org: il vocabolario non è validato |
 
 ## Integrità
 
@@ -155,7 +155,7 @@ python3 -I -m unittest discover -s tests_readme   # numeri, figure, cinque READM
 person.jsonld          il grafo, formattato, senza i 3 campi elencati in capture.json
 capture.json           fonte, data della cattura, campi omessi e il motivo, i due hash
 scripts/validate.py    il controllo eseguito in CI
-tests_readme/          verifica i numeri di questa pagina, le figure, i cinque README e il grafo
+tests_readme/          controlla l'apertura, il Risultato, i conteggi delle tabelle, le figure e il grafo
 assets/brand/          banner, schede dei risultati e grafico disegnati dal codice a partire da person.jsonld; marchio del laboratorio
 assets/demo/           registrazione dell'esecuzione del controllo nel terminale
 docs/adr/              decisioni
@@ -193,7 +193,7 @@ Finché non sarà emesso un DOI, cita il repository, la versione e la cattura (d
   title   = {JSON-LD identity record of Carlos Ulisses Flores},
   year    = {2026},
   version = {0.1.0},
-  note    = {Capture of 2026-12-22T08:35:17Z; canonical_sha256 985dcc02de2536cdcb9d76bd82c59bb05597879721066f3f1e7c5210e801965f},
+  note    = {Capture of 2026-12-23T11:50:09Z; canonical_sha256 1b47c4136e33447a49e86ee3aa2880c03ca2157eadcae45fb280c8ba6a6bb0ff},
   url     = {https://github.com/ulissesflores/JSON-LD-CARLOS-ULISSES-FLORES}
 }
 ```
